@@ -1,0 +1,6 @@
+# Local tools, preview output and operating-system files
+node_modules/
+tmp/
+.DS_Store
+Thumbs.db
+*.log

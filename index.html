@@ -1,0 +1,62 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="李沫寒的个人简历：前端开发、Vue3、TypeScript、企业应用与 AI Agent 项目经验。">
+  <meta name="theme-color" content="#4265cb">
+  <title>李沫寒｜前端开发简历</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/cv-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#resume" data-i18n="skip">跳转到简历</a>
+
+  <nav class="toolbar" aria-label="简历工具" data-i18n-aria="toolbar">
+    <div class="toolbar-home">
+      <span class="monogram" aria-hidden="true">ML</span>
+      <span data-i18n="cvLabel">个人简历</span>
+    </div>
+    <div class="language-switch" role="group" aria-label="选择语言" data-i18n-aria="languageLabel" hidden>
+      <button type="button" data-language="zh" lang="zh-CN" aria-pressed="true">中文</button>
+      <button type="button" data-language="en" lang="en" aria-pressed="false">English</button>
+    </div>
+  </nav>
+
+  <p class="content-warning" id="content-warning" role="alert" hidden></p>
+  <noscript><p class="content-warning">请启用 JavaScript，以加载简历资料、切换语言和生成 PDF。</p></noscript>
+
+  <main class="resume" id="resume" tabindex="-1">
+    <header class="profile">
+      <div class="profile-watermark" aria-hidden="true"><span>GRAPHICAL</span><span>BIOGRAPHIES</span></div>
+      <!-- 添加照片时，将下方 .photo-placeholder 替换为：
+           <img class="profile-photo" src="assets/photo.jpg" alt="李沫寒的照片" width="174" height="174"> -->
+      <div class="profile-photo photo-placeholder" role="img" aria-label="个人照片占位" data-i18n-aria="photoAlt">
+        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true"><circle cx="40" cy="29" r="12"/><path d="M17 66c0-14 10-23 23-23s23 9 23 23"/></svg>
+        <span data-i18n="photo">照片待补充</span>
+      </div>
+      <div class="profile-content">
+        <div class="identity">
+          <h1 data-i18n="name">李沫寒</h1>
+          <p class="job-intent"><span data-i18n="job">意向职位：前端开发</span><span class="salary" id="salary"></span></p>
+        </div>
+        <dl class="profile-details" id="profile-details"></dl>
+      </div>
+    </header>
+    <!-- 正文由 js/cv-data.js 中的数组生成。数组顺序就是显示顺序。 -->
+    <div class="resume-body" id="resume-body"></div>
+  </main>
+
+  <footer class="page-footer">
+    <button class="download-button" id="download-button" type="button" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+      <span data-i18n="download">下载简历 PDF</span>
+    </button>
+    <p class="download-status" id="download-status" role="status" aria-live="polite" hidden></p>
+    <p data-i18n="footer">李沫寒 · 个人简历</p>
+  </footer>
+  <p class="sr-only" id="language-status" role="status" aria-live="polite"></p>
+</body>
+</html>
