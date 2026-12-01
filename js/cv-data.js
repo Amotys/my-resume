@@ -5,498 +5,530 @@
 // 新增条目时复制同级对象即可，不需要新增编号、修改 HTML 或修改渲染逻辑。
 // type 仅决定排版：list / education / experience / skills / portfolio。
 const CV_DATA = {
-  salary: {
-    zh: "（1.2万-2.4万·12薪）",
-    en: "CNY 12,000–24,000/month · 12 months"
-  },
-  profile: [
-    {
-      label: {
-        zh: "年龄：",
-        en: "Age:"
-      },
-      value: {
-        zh: "31",
-        en: "31"
-      }
+    salary: {
+        zh: "（1.2万-2.4万·12薪）",
+        en: "CNY 12,000–24,000/month · 12 months"
     },
-    {
-      label: {
-        zh: "离职状态：",
-        en: "Availability:"
-      },
-      value: {
-        zh: "在职-月内到岗",
-        en: "Employed · Available within a month"
-      }
-    },
-    {
-      label: {
-        zh: "最高学历：",
-        en: "Highest degree:"
-      },
-      value: {
-        zh: "本科",
-        en: "Bachelor's degree"
-      }
-    },
-    {
-      label: {
-        zh: "意向城市：",
-        en: "Preferred cities:"
-      },
-      value: {
-        zh: "上海｜大连｜青岛",
-        en: "Shanghai / Dalian / Qingdao"
-      }
-    },
-    {
-      label: {
-        zh: "居住地：",
-        en: "Location:"
-      },
-      value: {
-        zh: "马鞍山-花山区",
-        en: "Huashan District, Ma'anshan, China"
-      }
-    },
-    {
-      label: {
-        zh: "政治面貌：",
-        en: "Political affiliation:"
-      },
-      value: {
-        zh: "普通公民",
-        en: "Ordinary citizen"
-      }
-    },
-    {
-      label: {
-        zh: "联系电话：",
-        en: "Phone:"
-      },
-      value: {
-        zh: "19921229649",
-        en: "19921229649"
-      },
-      href: "tel:+8619921229649"
-    },
-    {
-      label: {
-        zh: "工作年限：",
-        en: "Experience:"
-      },
-      value: {
-        zh: "2.5年经验",
-        en: "2.5 years"
-      }
-    },
-    {
-      label: {
-        zh: "电子邮箱：",
-        en: "Email:"
-      },
-      value: {
-        zh: "amotyslee@gmail.com",
-        en: "amotyslee@gmail.com"
-      },
-      href: "mailto:amotyslee@gmail.com",
-      fullWidth: true
-    }
-  ],
-  sections: [
-    {
-      type: "list",
-      title: {
-        zh: "个人优势",
-        en: "Professional Summary"
-      },
-      items: [
+    profile: [
         {
-          zh: "2 年企业级软件开发经验。",
-          en: "2 years of enterprise software development experience."
+            label: {
+                zh: "年龄：",
+                en: "Age:"
+            },
+            value: {
+                zh: "31",
+                en: "31"
+            }
         },
         {
-          zh: "主技术栈为 Vue3 + TypeScript。",
-          en: "Primary technology stack: Vue3 + TypeScript."
+            label: {
+                zh: "离职状态：",
+                en: "Availability:"
+            },
+            value: {
+                zh: "在职-月内到岗",
+                en: "Employed · Available within a month"
+            }
         },
         {
-          zh: "具备 B 端平台、企业 AI Agent、数据看板、实时互动与微信小程序项目经验。在既有架构与存量系统约束下，能够独立完成需求梳理、前端实现、REST API、权限逻辑、数据库调用、联调上线及后续维护。",
-          en: "Experience with enterprise platforms, AI agents, data dashboards, real-time interaction and WeChat Mini Programs. Independently deliver requirements analysis, frontend implementation, REST APIs, authorization logic, database integration, release and maintenance within existing architectures and legacy systems."
+            label: {
+                zh: "最高学历：",
+                en: "Highest degree:"
+            },
+            value: {
+                zh: "本科",
+                en: "Bachelor's degree"
+            }
         },
         {
-          zh: "具备从 0 到 1 设计技术方案与工程边界的实践，关注复杂业务中的模块边界、数据可追溯性与长期维护成本。",
-          en: "Hands-on experience designing technical solutions and engineering boundaries from the ground up, with a focus on module boundaries, data traceability and long-term maintenance costs in complex business systems."
+            label: {
+                zh: "意向城市：",
+                en: "Preferred cities:"
+            },
+            value: {
+                zh: "上海｜大连｜青岛",
+                en: "Shanghai / Dalian / Qingdao"
+            }
         },
         {
-          zh: "前端：Vue3、TypeScript、Element Plus、Vuetify3、Vue Router、Pinia、HTML / CSS、微信小程序。",
-          en: "Frontend: Vue3, TypeScript, Element Plus, Vuetify3, Vue Router, Pinia, HTML / CSS, WeChat Mini Programs."
+            label: {
+                zh: "居住地：",
+                en: "Location:"
+            },
+            value: {
+                zh: "马鞍山-花山区",
+                en: "Huashan District, Ma'anshan, China"
+            }
         },
         {
-          zh: "数据可视化 / 实时：ECharts、复杂业务看板、WebSocket、消息同步与实时交互。",
-          en: "Visualization / real-time: ECharts, complex business dashboards, WebSocket, message synchronization and real-time interaction."
+            label: {
+                zh: "政治面貌：",
+                en: "Political affiliation:"
+            },
+            value: {
+                zh: "普通公民",
+                en: "Ordinary citizen"
+            }
         },
         {
-          zh: "后端 / 数据：Node.js / Express、PHP、REST API、MySQL、PostgreSQL / pgvector、权限逻辑、缓存设计。",
-          en: "Backend / data: Node.js / Express, PHP, REST APIs, MySQL, PostgreSQL / pgvector, authorization logic and caching."
+            label: {
+                zh: "联系电话：",
+                en: "Phone:"
+            },
+            value: {
+                zh: "19921229649",
+                en: "19921229649"
+            },
+            href: "tel:+8619921229649"
         },
         {
-          zh: "工程化：Vite、ESLint、Vitest、Git / GitHub、模块边界与类型建模、技术文档。",
-          en: "Engineering: Vite, ESLint, Vitest, Git / GitHub, module boundaries, type modeling and technical documentation."
+            label: {
+                zh: "工作年限：",
+                en: "Experience:"
+            },
+            value: {
+                zh: "2.5年经验",
+                en: "2.5 years"
+            }
         },
         {
-          zh: "AI / Agent：LLM Responses API、Tool Calling、SSE、向量召回、Tool Schema 与安全执行边界。",
-          en: "AI / agents: LLM Responses API, tool calling, SSE, vector retrieval, tool schemas and safe execution boundaries."
+            label: {
+                zh: "电子邮箱：",
+                en: "Email:"
+            },
+            value: {
+                zh: "amotyslee@gmail.com",
+                en: "amotyslee@gmail.com"
+            },
+            href: "mailto:amotyslee@gmail.com",
+            fullWidth: true
         }
-      ]
-    },
-    {
-      type: "education",
-      title: {
-        zh: "教育经历",
-        en: "Education"
-      },
-      entries: [
+    ],
+    sections: [
         {
-          school: {
-            zh: "奥克兰大学",
-            en: "The University of Auckland"
-          },
-          major: {
-            zh: "计算机科学与技术",
-            en: "Computer Science and Technology"
-          },
-          degree: {
-            zh: "本科",
-            en: "Bachelor's degree"
-          },
-          period: {
-            zh: "2020.03~2023.05",
-            en: "2020.03~2023.05"
-          }
+            type: "list",
+            title: {
+                zh: "专业概述",
+                en: "Professional Summary"
+            },
+            items: [
+                {
+                    zh: "以 AI 应用与 Agent 工程为方向，具备 2 年以上企业软件开发经验，覆盖 Vue3 / TypeScript 前端、PHP / Node.js 服务端及业务数据接入。",
+                    en: "AI application and agent engineering focus, with 2+ years of enterprise software development experience spanning Vue3 / TypeScript frontends, PHP / Node.js services and business data integration."
+                },
+                {
+                    zh: "负责企业 Agent 整体规划与框架设计，围绕模型调用、检索、工具执行和业务交互建设可扩展平台，已进入内部试用并完成管理层演示。",
+                    en: "Lead overall planning and framework design for an enterprise agent platform, connecting model APIs, retrieval, tool execution and business interfaces. The platform is in internal trials and has been demonstrated to senior management."
+                },
+                {
+                    zh: "具备从需求拆解、接口与数据模型设计到联调交付的全栈实践，能够在既有系统中推进增量改造。",
+                    en: "Deliver across requirements analysis, API and data-model design, implementation and integration, including incremental improvements to existing systems."
+                },
+                {
+                    zh: "重视可信执行与可维护性，实践工具白名单、Schema 校验、证据引用约束、错误诊断和自动化回归。",
+                    en: "Focus on controlled execution and maintainability through tool allowlists, schema validation, evidence-reference constraints, diagnostics and automated regression tests."
+                }
+            ]
         },
         {
-          school: {
-            zh: "东北大学",
-            en: "Northeastern University"
-          },
-          major: {
-            zh: "过程装备与控制工程",
-            en: "Process Equipment and Control Engineering"
-          },
-          degree: {
-            zh: "本科",
-            en: "Bachelor's degree"
-          },
-          period: {
-            zh: "2013.09~2018.07",
-            en: "2013.09~2018.07"
-          }
-        }
-      ]
-    },
-    {
-      type: "experience",
-      title: {
-        zh: "工作经历",
-        en: "Work Experience"
-      },
-      entries: [
-        {
-          title: {
-            zh: "软件工程师",
-            en: "Software Engineer"
-          },
-          company: {
-            zh: "安徽钢之家电子商务有限公司",
-            en: "Anhui SteelHome E-Commerce Co., Ltd."
-          },
-          period: {
-            zh: "2024.09~至今",
-            en: "2024.09–Present"
-          },
-          bullets: [
-            {
-              zh: "持续负责企业 OA / 经营协同平台核心业务迭代，在既有 Vue3 + Element Plus 与 PHP MVC 架构上新增 26 个独立路由业务页面及 40+ 配套组件，完成 / 维护 150+ 个后端接口，并从零搭建 10 个 Controller–Action–DAO 业务模块，覆盖公司 12 个部门、15 类业务场景。",
-              en: "Develop and maintain the core functionality of an enterprise OA and business collaboration platform. Added 26 independently routed business pages and 40+ supporting components to an existing Vue3 + Element Plus and PHP MVC system; built or maintained 150+ backend endpoints and created 10 Controller–Action–DAO business modules from scratch, serving 12 departments and 15 business scenarios."
+            type: "experience",
+            title: {
+                zh: "工作经历",
+                en: "Work Experience"
             },
-            {
-              zh: "负责会员详情、部门工作汇报、数据看板、人才 / 嘉宾信息库、会议互动墙与智能排车等核心模块，承担需求梳理、前后端开发、接口联调、数据处理及上线维护。",
-              en: "Deliver core modules for member profiles, departmental work reports, dashboards, talent and guest databases, interactive conference walls and intelligent vehicle scheduling. Responsibilities span requirements analysis, frontend and backend development, API integration, data processing, release and maintenance."
-            },
-            {
-              zh: "针对最高 2 亿+ 行行情明细及亿级访问日志设计日 / 月 / 年分层预计算与缓存机制，将典型历史统计查询由数十秒级优化至秒级，并支持 5 年历史数据按部门、频道及业务指标进行聚合与追溯。",
-              en: "Designed daily, monthly and yearly precomputation and caching for over 200 million market-detail records and hundreds of millions of access logs. Reduced typical historical statistical queries from tens of seconds to a few seconds, enabling aggregation and tracing of 5 years of data by department, channel and business metric."
-            },
-            {
-              zh: "负责嘉宾信息管理完整业务链路，覆盖 Excel 批量导入、重复识别与合并、会议关联、履历维护、组合筛选、数据导出及操作审计；实际验证数千条数据批量导入，并兼容历史存量数据。",
-              en: "Implemented the complete guest-management workflow: Excel batch import, duplicate detection and merging, conference associations, profile maintenance, combined filters, export and audit logs. Validated imports of thousands of records while maintaining compatibility with legacy data."
-            },
-            {
-              zh: "开发会议互动墙、微信小程序问卷及领奖系统，支撑 500 至 1,000 人规模现场活动，实现实时统计、多端状态同步及现场交互；同时完成企业 AI 服务的文件分片上传、SSE 流式解析、增量渲染与请求中止等能力接入。",
-              en: "Built interactive conference walls, WeChat Mini Program questionnaires and prize-collection systems for events with 500–1,000 attendees, supporting real-time statistics, cross-device state synchronization and live interaction. Integrated chunked file uploads, SSE stream parsing, incremental rendering and request cancellation for enterprise AI services."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      type: "experience",
-      title: {
-        zh: "项目经历",
-        en: "Project Experience"
-      },
-      entries: [
-        {
-          title: {
-            zh: "企业 AI Agent 工作平台",
-            en: "Enterprise AI Agent Platform"
-          },
-          company: {
-            zh: "安徽钢之家电子商务有限公司",
-            en: "Anhui SteelHome E-Commerce Co., Ltd."
-          },
-          period: {
-            zh: "2026.09~至今",
-            en: "2026.09–Present"
-          },
-          context: {
-            zh: "独立架构设计与核心研发｜2026.09 启动｜内部研发迭代阶段｜PHP / PostgreSQL / pgvector / Responses API",
-            en: "Independent architecture & core development | Started Sep 2026 | Internal development | PHP / PostgreSQL / pgvector / Responses API"
-          },
-          bullets: [
-            {
-              zh: "面向员工高频重复业务任务，从 0 到 1 独立负责企业 Agent 基础平台架构设计与核心模块研发；目前已完成 Agent Runtime、Tool 协议、安全执行边界与向量召回等底层能力，正在接入首批真实业务工具。",
-              en: "Independently designed the platform architecture and developed core modules from scratch to automate employees' frequent, repetitive business tasks. Completed foundational capabilities including the Agent Runtime, tool protocol, safe execution boundaries and vector retrieval; currently integrating the first real business tools."
-            },
-            {
-              zh: "设计 Manifest 驱动的工具体系，将向量检索限定为候选召回层；实际执行前由本地注册表、权限与副作用策略、Schema 校验及白名单映射复核，避免模型或向量索引直接决定可执行代码。",
-              en: "Designed a manifest-driven tool system that limits vector search to candidate retrieval. Before execution, a local registry, permission and side-effect policies, schema validation and allowlist mappings verify each call, preventing the model or vector index from directly determining executable code."
-            },
-            {
-              zh: "实现多轮 Tool Calling Runtime，覆盖上下文续接、参数校验、调用限制、工具结果回传、异常处理、Token 统计及分级诊断等执行链路。",
-              en: "Implemented a multi-turn tool-calling runtime covering context continuation, argument validation, call limits, tool-result submission, exception handling, token accounting and tiered diagnostics."
-            },
-            {
-              zh: "设计工具同步与增量向量化机制，通过内容指纹、数据库事务、回滚与 PostgreSQL Advisory Lock 管理 Tool 定义更新；核心运行时采用可注入依赖并建立自动化验证，当前处于首批真实业务工具接入阶段。",
-              en: "Designed tool synchronization and incremental embedding using content fingerprints, database transactions, rollback and PostgreSQL advisory locks to manage tool-definition updates. Built the core runtime with injectable dependencies and automated verification; the first real business tools are being integrated."
-            }
-          ]
+            entries: [
+                {
+                    title: {
+                        zh: "软件工程师",
+                        en: "Software Engineer"
+                    },
+                    company: {
+                        zh: "安徽钢之家电子商务有限公司",
+                        en: "Anhui SteelHome E-Commerce Co., Ltd."
+                    },
+                    period: {
+                        zh: "2024.09~至今",
+                        en: "2024.09–Present"
+                    },
+                    bullets: [
+                        {
+                            zh: "负责企业 OA 与主站业务迭代，交付会员详情、工作汇报、嘉宾库和数据看板等模块，涵盖需求梳理、前后端实现、数据处理与上线维护。",
+                            en: "Develop enterprise OA and main-site business modules, including member profiles, work reports, guest management and dashboards, from requirements and frontend/backend implementation to data processing, release and maintenance."
+                        },
+                        {
+                            zh: "负责企业 Agent 的总体规划与框架设计，承担核心及部分前后端模块开发，推动资讯、行情、宏观与知识库等业务能力接入。",
+                            en: "Lead enterprise agent planning and framework design, develop core and selected frontend/backend modules, and support integration of news, market, macroeconomic and knowledge-base capabilities."
+                        },
+                        {
+                            zh: "开发会议互动墙、微信小程序问卷与领奖流程，支撑线下活动的实时统计、多端状态同步与现场交互。",
+                            en: "Develop interactive conference walls, WeChat Mini Program questionnaires and prize-collection flows, supporting live statistics, cross-device state synchronization and event interaction."
+                        }
+                    ]
+                }
+            ]
         },
         {
-          title: {
-            zh: "钢之家 AI 数智决策系统",
-            en: "SteelHome AI Decision Support System"
-          },
-          company: {
-            zh: "安徽钢之家电子商务有限公司",
-            en: "Anhui SteelHome E-Commerce Co., Ltd."
-          },
-          period: {
-            zh: "2026.03~至今",
-            en: "2026.03–Present"
-          },
-          context: {
-            zh: "前端偏全栈开发｜Vue3 / TypeScript / Vuetify3 / ECharts / Express",
-            en: "Frontend-focused full-stack development | Vue3 / TypeScript / Vuetify3 / ECharts / Express"
-          },
-          bullets: [
-            {
-              zh: "负责前端工程结构、类型定义、页面功能、后端 API、权限逻辑与数据库调用；从零建立文件命名、类型定义和模块依赖规则，并随真实业务复杂度持续修正。",
-              en: "Responsible for frontend project structure, type definitions, page functionality, backend APIs, authorization logic and database integration. Established file-naming, type-definition and module-dependency conventions from scratch, refining them as business complexity grew."
+            type: "experience",
+            title: {
+                zh: "项目经历",
+                en: "Project Experience"
             },
-            {
-              zh: "负责核心指标、行情与基础数据等多来源信息模块的组织与展示，重点处理数据关系、可读性与后续维护边界。",
-              en: "Organized and presented information from multiple sources, including core metrics, market data and reference data, focusing on data relationships, readability and maintainable module boundaries."
-            }
-          ]
+            entries: [
+                {
+                    title: {
+                        zh: "企业 AI Agent 平台",
+                        en: "Enterprise AI Agent Platform"
+                    },
+                    company: {
+                        zh: "安徽钢之家电子商务有限公司",
+                        en: "Anhui SteelHome E-Commerce Co., Ltd."
+                    },
+                    period: {
+                        zh: "2026.09~至今",
+                        en: "2026.09–Present"
+                    },
+                    context: {
+                        zh: "项目规划与框架设计 / 核心模块开发｜内部研发与试用｜PHP / PostgreSQL / pgvector / Vue3 / TypeScript",
+                        en: "Project planning, framework design & core development | Internal development and trials | PHP / PostgreSQL / pgvector / Vue3 / TypeScript"
+                    },
+                    bullets: [
+                        {
+                            zh: "设计通用 Runtime 与声明式工具体系，将业务模块通过 Profile、Manifest 和统一协议接入；支持基于 Responses API 的多轮 Tool Calling 和会话上下文续接。",
+                            en: "Design a common runtime and declarative tool system with profiles, manifests and a shared integration protocol, supporting multi-turn tool calling and conversation continuation through the Responses API."
+                        },
+                        {
+                            zh: "实现领域→工具两阶段向量召回与精确别名补充，结合领域偏好与候选配额；通过内容指纹、分批同步和事务锁维护工具索引及多模型向量一致性。",
+                            en: "Implement two-stage domain-to-tool vector retrieval with exact-alias matching, domain preferences and candidate quotas. Maintain tool indexes and multi-model embedding consistency using content fingerprints, batched synchronization and transaction locks."
+                        },
+                        {
+                            zh: "将召回与执行解耦：执行前验证本地注册表、权限、副作用策略及输入/输出 Schema；当前仅开放受控只读工具，不允许模型直接指定可执行代码。",
+                            en: "Separate retrieval from execution: validate the local registry, permissions, side-effect policies and input/output schemas before invoking tools. Currently expose only controlled read-only tools; model output cannot directly choose executable code."
+                        },
+                        {
+                            zh: "实现请求内任务规划、依赖调度、证据账本、同参结果复用与无进展收束；加入结果满足度核验、一次性资讯补查和异常响应修复，保留部分完成与无数据状态。",
+                            en: "Implement request-scoped planning, dependency scheduling, evidence tracking, argument-based result reuse and no-progress termination. Add result-adequacy checks, a single news fallback and bounded response recovery, retaining partial and no-data outcomes."
+                        },
+                        {
+                            zh: "打通 SSE 增量输出、完成事件校验、请求中止与 JSON 降级，避免业务错误或已完成响应引发重复执行；记录模型、工具和任务耗时，配套确定性回归测试。",
+                            en: "Deliver SSE streaming, completion-event validation, cancellation and JSON fallback without retrying business errors or completed responses. Record model, tool and task timings and cover execution paths with deterministic regression tests."
+                        }
+                    ]
+                },
+                {
+                    title: {
+                        zh: "企业 OA 与业务数据平台",
+                        en: "Enterprise OA & Business Data Platform"
+                    },
+                    company: {
+                        zh: "安徽钢之家电子商务有限公司",
+                        en: "Anhui SteelHome E-Commerce Co., Ltd."
+                    },
+                    period: {
+                        zh: "2024.09~至今",
+                        en: "2024.09–Present"
+                    },
+                    context: {
+                        zh: "业务模块全栈开发｜Vue3 / Element Plus / PHP MVC / MySQL",
+                        en: "Full-stack business module development | Vue3 / Element Plus / PHP MVC / MySQL"
+                    },
+                    bullets: [
+                        {
+                            zh: "在既有 Vue3 / PHP MVC 架构上新增 26 个业务页面与 40+ 配套组件，完成/维护 150+ 后端接口；处理跨部门数据聚合、权限逻辑、历史兼容和导入导出。",
+                            en: "Add 26 business pages and 40+ supporting components to an existing Vue3 / PHP MVC platform, and build or maintain 150+ backend endpoints, covering cross-department aggregation, authorization logic, legacy compatibility and import/export workflows."
+                        },
+                        {
+                            zh: "针对行情与访问统计建设日/月/年预计算与缓存，支持历史数据聚合与追溯；实现嘉宾批量导入、去重合并、会议关联及操作审计。",
+                            en: "Build daily/monthly/yearly precomputation and caching for market and access statistics, supporting historical aggregation and tracing. Implement guest batch import, deduplication, merging, conference associations and audit logs."
+                        }
+                    ]
+                },
+                {
+                    title: {
+                        zh: "钢晨库在线沟通",
+                        en: "Gangchenku Online Messaging"
+                    },
+                    company: {
+                        zh: "安徽钢之家电子商务有限公司",
+                        en: "Anhui SteelHome E-Commerce Co., Ltd."
+                    },
+                    period: {
+                        zh: "2025",
+                        en: "2025"
+                    },
+                    context: {
+                        zh: "前后端开发｜Vue3 / TypeScript / Node.js / Express / WebSocket / MySQL / Redis",
+                        en: "Frontend & backend development | Vue3 / TypeScript / Node.js / Express / WebSocket / MySQL / Redis"
+                    },
+                    bullets: [
+                        {
+              zh: "开发 Vue3 / TypeScript 客户端与 Node.js / Express 服务接口，接入既有账号会话、MySQL 消息与在线状态存储，以及 Redis 用户信息缓存。",
+              en: "Develop a Vue3 / TypeScript client and Node.js / Express APIs, integrating existing account sessions, MySQL message and presence storage, and Redis user-information caching."
+                        },
+                        {
+                            zh: "通过 WebSocket 支持实时消息、心跳检测、未读统计和历史记录；处理消息内容清洗与已有 PHP 接口兼容。",
+                            en: "Support real-time messaging, heartbeat checks, unread counts and message history through WebSocket integration, with message sanitization and compatibility with existing PHP endpoints."
+                        }
+                    ]
+                },
+                {
+                    title: {
+                        zh: "CGC 2.0｜个人全栈项目",
+                        en: "CGC 2.0 | Personal Full-Stack Project"
+                    },
+                    period: {
+                        zh: "2026.01~至今",
+                        en: "2026.01–Present"
+                    },
+                    context: {
+                        zh: "个人规划与开发｜持续研发｜TypeScript / Vue3 / Node.js / Express / Zod / XState / Vitest",
+                        en: "Personal project planning & development | In development | TypeScript / Vue3 / Node.js / Express / Zod / XState / Vitest"
+                    },
+                    bullets: [
+                        {
+                            zh: "将客户端、服务端与共享领域组织为 npm monorepo，抽离跨端类型、Schema 和纯规则，通过 ESLint、严格 TypeScript 与依赖检查约束分层和循环引用。",
+                            en: "Organize client, server and a shared domain package in an npm monorepo. Share types, schemas and pure rules across platforms, enforcing layers and preventing dependency cycles with ESLint, strict TypeScript and dependency checks."
+                        },
+                        {
+                            zh: "设计并实现事务与审批/工作流内核，包含版本校验、执行租约及恢复机制；以本地内存事务和确定性测试验证，生产持久化与完整登录流程仍在建设。",
+                            en: "Design and implement transaction, approval and workflow cores with version checks, execution leases and recovery mechanisms. Validate with in-memory transactions and deterministic tests; production persistence and the full login flow remain in development."
+                        },
+                        {
+                            zh: "通过类型与规则建模复杂角色、地图和日志数据，实现路径搜索、状态推演、日志冲突与断链检测等可测试模块。",
+                            en: "Model character, map and log data through explicit types and rules, implementing testable modules for pathfinding, state transitions, log-conflict detection and broken-link checks."
+                        }
+                    ]
+                }
+            ]
         },
         {
-          title: {
-            zh: "CGC Web｜复杂内容与规则管理平台（TRPG）",
-            en: "CGC Web | Complex Content & Rules Management (TRPG)"
-          },
-          period: {
-            zh: "2026.01~至今",
-            en: "2026.01–Present"
-          },
-          context: {
-            zh: "核心个人项目 / 前端架构实践｜2026.01 - 至今｜Vue3 / TypeScript / Vite / Pinia / Vuetify / Vitest",
-            en: "Core personal project / frontend architecture | Jan 2026–Present | Vue3 / TypeScript / Vite / Pinia / Vuetify / Vitest"
-          },
-          bullets: [
-            {
-              zh: "自主负责需求拆解、架构设计、领域建模、实现验收与长期维护；按 app / modules / infrastructure / shared 划分工程边界，并通过 ESLint 规则自动约束模块依赖方向。",
-              en: "Independently handle requirements breakdown, architecture, domain modeling, implementation, acceptance and long-term maintenance. Divide the codebase into app / modules / infrastructure / shared, using ESLint rules to enforce dependency direction."
+            type: "skills",
+            title: {
+                zh: "技术能力",
+                en: "Technical Skills"
             },
-            {
-              zh: "使用 TypeScript 可辨识联合建模复杂规则与状态生命周期，并拆分静态定义和运行时实例；设计结构化日志处理流程，覆盖重复、冲突、循环、断链检测与跨片段聚合。",
-              en: "Model complex rules and state lifecycles with TypeScript discriminated unions, separating static definitions from runtime instances. Designed structured-log processing for duplicate, conflict, cycle and broken-link detection, plus aggregation across fragments."
-            },
-            {
-              zh: "完成复杂地图交互原型，涉及 Dijkstra 路径搜索、斜向移动成本、地形规则、战争迷雾、缩略图与垂直剖面等机制。",
-              en: "Developed a complex interactive map prototype featuring Dijkstra pathfinding, diagonal movement costs, terrain rules, fog of war, minimaps and vertical cross-sections."
-            }
-          ]
-        }
-      ]
-    },
-    {
-      type: "skills",
-      title: {
-        zh: "掌握技能",
-        en: "Skills"
-      },
-      groups: [
-        {
-          label: {
-            zh: "专业技能：",
-            en: "Technical skills:"
-          },
-          items: [
-            {
-              text: {
-                zh: "JavaScript",
-                en: "JavaScript"
-              },
-              badge: {
-                zh: "精通",
-                en: "Proficient"
-              }
-            },
-            {
-              text: {
-                zh: "CSS",
-                en: "CSS"
-              }
-            },
-            {
-              text: {
-                zh: "ECharts",
-                en: "ECharts"
-              }
-            },
-            {
-              text: {
-                zh: "HTML5",
-                en: "HTML5"
-              }
-            },
-            {
-              text: {
-                zh: "Node.js",
-                en: "Node.js"
-              }
-            },
-            {
-              text: {
-                zh: "React",
-                en: "React"
-              }
-            },
-            {
-              text: {
-                zh: "Vue",
-                en: "Vue"
-              }
-            },
-            {
-              text: {
-                zh: "Python",
-                en: "Python"
-              }
-            },
-            {
-              text: {
-                zh: "TypeScript",
-                en: "TypeScript"
-              }
-            },
-            {
-              text: {
-                zh: "计算机/软件工程相关专业",
-                en: "Computer / Software Engineering"
-              }
-            },
-            {
-              text: {
-                zh: "前端开发经验",
-                en: "Frontend development"
-              }
-            },
-            {
-              text: {
-                zh: "全栈开发",
-                en: "Full-stack development"
-              }
-            }
-          ]
+            groups: [
+                {
+                    label: {
+                        zh: "AI 工程：",
+                        en: "AI engineering:"
+                    },
+                    items: [
+                        {
+                            text: {
+                                zh: "Responses API / Tool Calling",
+                                en: "Responses API / Tool Calling"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "pgvector / Embedding",
+                                en: "pgvector / Embedding"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "任务编排与证据约束",
+                                en: "Task orchestration & evidence constraints"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "SSE",
+                                en: "SSE"
+                            }
+                        }
+                    ]
+                },
+                {
+                    label: {
+                        zh: "后端与数据：",
+                        en: "Backend & data:"
+                    },
+                    items: [
+                        {
+                            text: {
+                                zh: "PHP / Node.js / Express",
+                                en: "PHP / Node.js / Express"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "MySQL / PostgreSQL / Redis",
+                                en: "MySQL / PostgreSQL / Redis"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "REST API / WebSocket",
+                                en: "REST API / WebSocket"
+                            }
+                        }
+                    ]
+                },
+                {
+                    label: {
+                        zh: "前端交付：",
+                        en: "Frontend delivery:"
+                    },
+                    items: [
+                        {
+                            text: {
+                                zh: "Vue3 / TypeScript",
+                                en: "Vue3 / TypeScript"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "Vuetify / Element Plus",
+                                en: "Vuetify / Element Plus"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "ECharts / 微信小程序",
+                                en: "ECharts / WeChat Mini Programs"
+                            }
+                        }
+                    ]
+                },
+                {
+                    label: {
+                        zh: "工程质量：",
+                        en: "Engineering:"
+                    },
+                    items: [
+                        {
+                            text: {
+                                zh: "Git / Vite",
+                                en: "Git / Vite"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "Vitest / 回归测试",
+                                en: "Vitest / Regression testing"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "Zod / XState",
+                                en: "Zod / XState"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "模块边界与依赖治理",
+                                en: "Module boundaries & dependency checks"
+                            }
+                        }
+                    ]
+                },
+                {
+                    label: {
+                        zh: "语言技能：",
+                        en: "Languages:"
+                    },
+                    items: [
+                        {
+                            text: {
+                                zh: "英语",
+                                en: "English"
+                            },
+                            badge: {
+                                zh: "听说读写流利",
+                                en: "Fluent in speaking, listening, reading & writing"
+                            }
+                        }
+                    ]
+                },
+                {
+                    label: {
+                        zh: "资格证书：",
+                        en: "Certifications:"
+                    },
+                    items: [
+                        {
+                            text: {
+                                zh: "大学英语四级",
+                                en: "College English Test Band 4 (CET-4)"
+                            }
+                        },
+                        {
+                            text: {
+                                zh: "雅思",
+                                en: "IELTS"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         {
-          label: {
-            zh: "语言技能：",
-            en: "Languages:"
-          },
-          items: [
-            {
-              text: {
-                zh: "英语",
-                en: "English"
-              },
-              badge: {
-                zh: "听说读写流利",
-                en: "Fluent in speaking, listening, reading & writing"
-              }
-            }
-          ]
+            type: "education",
+            title: {
+                zh: "教育经历",
+                en: "Education"
+            },
+            entries: [
+                {
+                    school: {
+                        zh: "奥克兰大学",
+                        en: "The University of Auckland"
+                    },
+                    major: {
+                        zh: "计算机科学与技术",
+                        en: "Computer Science and Technology"
+                    },
+                    degree: {
+                        zh: "本科",
+                        en: "Bachelor's degree"
+                    },
+                    period: {
+                        zh: "2020.03~2023.05",
+                        en: "2020.03~2023.05"
+                    }
+                },
+                {
+                    school: {
+                        zh: "东北大学",
+                        en: "Northeastern University"
+                    },
+                    major: {
+                        zh: "过程装备与控制工程",
+                        en: "Process Equipment and Control Engineering"
+                    },
+                    degree: {
+                        zh: "本科",
+                        en: "Bachelor's degree"
+                    },
+                    period: {
+                        zh: "2013.09~2018.07",
+                        en: "2013.09~2018.07"
+                    }
+                }
+            ]
         },
         {
-          label: {
-            zh: "资格证书：",
-            en: "Certifications:"
-          },
-          items: [
-            {
-              text: {
-                zh: "大学英语四级",
-                en: "College English Test Band 4 (CET-4)"
-              }
+            type: "portfolio",
+            title: {
+                zh: "作品链接",
+                en: "Portfolio"
             },
-            {
-              text: {
-                zh: "雅思",
-                en: "IELTS"
-              }
-            }
-          ]
+            entries: [
+                {
+                    url: "https://amotys.github.io/cgc-web/#/",
+                    label: {
+                        zh: "CGC 1.14 历史演示",
+                        en: "CGC 1.14 Historical Demo"
+                    },
+                    bullets: [
+                        {
+                            zh: "该链接为 2025 年底停止维护的 1.14 历史版本；当前 CGC 2.0 正在进行前后端重构与持续研发，历史演示不代表现行版本。",
+                            en: "This link shows version 1.14, which reached end of life in late 2025. CGC 2.0 is under active frontend/backend redevelopment; the historical demo does not represent the current version."
+                        }
+                    ]
+                }
+            ]
         }
-      ]
-    },
-    {
-      type: "portfolio",
-      title: {
-        zh: "作品链接",
-        en: "Portfolio"
-      },
-      entries: [
-        {
-          url: "https://amotys.github.io/cgc-web/#/",
-          label: {
-            zh: "https://amotys.github.io/cgc-web/#/",
-            en: "https://amotys.github.io/cgc-web/#/"
-          },
-          bullets: [
-            {
-              zh: "CGC Web 最初版本，于 2025 年 1 月开始建设，于 2025 年 12 月停止维护，EOL 阶段版本号为 1.14。停止维护的原因是原框架设计简陋，无法支撑复杂的未来开发，维护成本增加，并且边界开始模糊。",
-              en: "The original CGC Web was developed from January 2025 and reached end of life in December 2025 at version 1.14. Maintenance ended because the initial framework could no longer support future development complexity, maintenance costs were increasing and module boundaries had become unclear."
-            },
-            {
-              zh: "新版本 2.0 尚未上线，仍在开发中。",
-              en: "Version 2.0 is still under development and has not yet been released."
-            }
-          ]
-        }
-      ]
-    }
-  ]
+    ]
 };
