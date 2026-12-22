@@ -5,6 +5,11 @@
 // 新增条目时复制同级对象即可，不需要新增编号、修改 HTML 或修改渲染逻辑。
 // type 仅决定排版：list / education / experience / skills / portfolio。
 const CV_DATA = {
+    // 默认按完整年、月显示；改为 decimalYears 可按总天数 / 365.25 保留两位小数。
+    experience: {
+        startDate: "2024-09-18",
+        format: "yearsMonths"
+    },
     salary: {
         zh: "（1.2万-2.4万·12薪）",
         en: "CNY 12,000–24,000/month · 12 months"
@@ -87,8 +92,8 @@ const CV_DATA = {
                 en: "Experience:"
             },
             value: {
-                zh: "2.5年经验",
-                en: "2.5 years"
+                zh: "{experience}",
+                en: "{experience}"
             }
         },
         {
@@ -113,8 +118,8 @@ const CV_DATA = {
             },
             items: [
                 {
-                    zh: "以 AI 应用与 Agent 工程为方向，具备 2 年以上企业软件开发经验，覆盖 Vue3 / TypeScript 前端、PHP / Node.js 服务端及业务数据接入。",
-                    en: "AI application and agent engineering focus, with 2+ years of enterprise software development experience spanning Vue3 / TypeScript frontends, PHP / Node.js services and business data integration."
+                    zh: "以 AI 应用与 Agent 工程为方向，具备{experience}的企业软件开发经验，覆盖 Vue3 / TypeScript 前端、PHP / Node.js 服务端及业务数据接入。",
+                    en: "AI application and agent engineering focus, with {experience} of enterprise software development experience spanning Vue3 / TypeScript frontends, PHP / Node.js services and business data integration."
                 },
                 {
                     zh: "负责企业 Agent 整体规划与框架设计，围绕模型调用、检索、工具执行和业务交互建设可扩展平台，已进入内部试用并完成管理层演示。",

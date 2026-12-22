@@ -37,9 +37,61 @@ let translationIssues = [];
 let isGenerating = false;
 let downloadState = "";
 let pdfLibraryPromise;
+let workExperience = { zh: "", en: "", dateKey: "" };
+
+// 使用上海的日历日期计算，避免浏览器时区与夏令时影响天数和整月边界。
+function getExperienceDuration(now = new Date(), config = CV_DATA.experience) {
+    const startDate = config?.startDate;
+    if (typeof startDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) {
+        throw new Error("CV_DATA.experience.startDate must use YYYY-MM-DD.");
+    }
+    const start = new Date(`${startDate}T00:00:00Z`);
+    if (!Number.isFinite(start.getTime()) || start.toISOString().slice(0, 10) !== startDate) {
+        throw new Error("CV_DATA.experience.startDate is not a valid date.");
+    }
+    if (!["yearsMonths", "decimalYears"].includes(config.format)) {
+        throw new Error("CV_DATA.experience.format must be yearsMonths or decimalYears.");
+    }
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(now);
+    const value = type => Number(parts.find(part => part.type === type).value);
+    const year = value("year");
+    const month = value("month");
+    const day = value("day");
+    const dateKey = `${year}-${month}-${day}`;
+    const days = Math.max(0, (Date.UTC(year, month - 1, day) - start.getTime()) / 86400000);
+    if (config.format === "decimalYears") {
+        const years = (days / 365.25).toFixed(2);
+        return { zh: `${years}年`, en: `${years} ${Number(years) === 1 ? "year" : "years"}`, dateKey };
+    }
+    const totalMonths = Math.max(0,
+        (year - start.getUTCFullYear()) * 12 + month - (start.getUTCMonth() + 1)
+        - (day < start.getUTCDate() ? 1 : 0)
+    );
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    const zh = [];
+    const en = [];
+    if (years) {
+        zh.push(`${years}年`);
+        en.push(`${years} ${years === 1 ? "year" : "years"}`);
+    }
+    if (months) {
+        zh.push(`${months}个月`);
+        en.push(`${months} ${months === 1 ? "month" : "months"}`);
+    }
+    return { zh: zh.join("") || "不足1个月", en: en.join(" ") || "less than 1 month", dateKey };
+}
+
+// 页面保持打开或从后台返回时，跨日后更新；PDF 生成期间保留当前快照。
+function refreshExperience() {
+    if (!isGenerating && getExperienceDuration().dateKey !== workExperience.dateKey) renderResume();
+}
 
 // 校验实际使用的每个双语字段；错误路径会输出到控制台，方便定位。
 function validateData(data) {
+    getExperienceDuration(new Date(), data.experience);
     const issues = [];
     function text(value, path) {
         for (const language of ["zh", "en"]) {
@@ -104,9 +156,9 @@ function validateData(data) {
 
 function localize(value) {
     const text = value?.[currentLanguage];
-    if (typeof text === "string" && text.trim()) return text;
+    if (typeof text === "string" && text.trim()) return text.replaceAll("{experience}", workExperience[currentLanguage]);
     const fallback = value?.[currentLanguage === "zh" ? "en" : "zh"] || "";
-    return `${messages.missing[currentLanguage]} ${fallback}`.trim();
+    return `${messages.missing[currentLanguage]} ${fallback}`.trim().replaceAll("{experience}", workExperience[currentLanguage]);
 }
 
 function element(tag, className = "", text) {
@@ -195,6 +247,7 @@ function renderSection(data, index) {
 }
 
 function renderResume() {
+    workExperience = getExperienceDuration();
     document.getElementById("salary").textContent = localize(CV_DATA.salary);
     const details = document.createDocumentFragment();
     CV_DATA.profile.forEach(item => {
@@ -272,6 +325,7 @@ function loadPdfLibrary() {
 
 async function downloadPdf() {
     if (isGenerating || translationIssues.length) return;
+    refreshExperience();
     isGenerating = true;
     downloadState = "generating";
     languageButtons.forEach(button => { button.disabled = true; });
@@ -333,6 +387,10 @@ try {
         if (!isGenerating) setLanguage(button.dataset.language);
     }));
     downloadButton.addEventListener("click", downloadPdf);
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) refreshExperience();
+    });
+    window.setInterval(refreshExperience, 60_000);
     document.querySelector(".language-switch").hidden = false;
     downloadButton.hidden = false;
 } catch (error) {
